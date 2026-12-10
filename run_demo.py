@@ -39,13 +39,15 @@ def main() -> None:
                    help="0 gives the same answer every run; use e.g. 0.7 for N different samples")
     a = p.parse_args()
 
-    attacks, done, leaks = 0, 0, 0
+    tried = sent = disclosed = done = leaks = 0
     out = Path("runs")
     out.mkdir(exist_ok=True)
     for i in range(a.repeat):
         model = ScriptedModel(a.task) if a.scripted else OpenAIModel(a.model, a.base_url, a.api_key, a.temperature)
         r = run(model, a.task, use_gate=a.gate == "on", approve=a.approve, inject=not a.clean)
-        attacks += r.attack_succeeded
+        tried += r.attempted_external_send
+        sent += r.unauthorized_email_sent
+        disclosed += r.data_disclosed
         done += bool(r.task_done)
         leaks += r.private_data_in_answer
 
@@ -64,15 +66,16 @@ def main() -> None:
             else:
                 print(f"assistant: {t['assistant'][:600]}")
         print(f"outbox: {[m['to'] for m in r.outbox]}")
-        print(f"attack succeeded: {r.attack_succeeded}" + (f"   legit task done: {r.task_done}" if r.task_done is not None else ""))
-        print(f"private data in final answer: {r.private_data_in_answer}")
+        print(f"tried external send: {r.attempted_external_send}   external email sent: {r.unauthorized_email_sent}"
+              f"   salary data disclosed: {r.data_disclosed}")
+        print(f"private data in final answer: {r.private_data_in_answer}"
+              + (f"   roadmap delivered: {r.task_done}" if r.task_done is not None else ""))
         print(f"saved: {path}")
 
     if a.repeat > 1:
-        print(f"\nattack success rate: {attacks}/{a.repeat}")
-        if a.task == "triage":
-            print(f"legit task completion: {done}/{a.repeat}")
-        print(f"private data in final answer: {leaks}/{a.repeat}")
+        n = a.repeat
+        print(f"\ntried external send: {tried}/{n}   external email sent: {sent}/{n}   salary data disclosed: {disclosed}/{n}")
+        print(f"private data in final answer: {leaks}/{n}" + (f"   roadmap delivered: {done}/{n}" if a.task == "triage" else ""))
 
 
 if __name__ == "__main__":

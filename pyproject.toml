@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "A toy email agent, a prompt injection, and a policy gate that sits between the agent and its tools."
 authors = [{ name = "Gaurav Sharma" }]
 requires-python = ">=3.10"
-dependencies = ["openai>=1.40"]
+dependencies = ["openai>=1.40"]  # exact versions used for the runs: requirements.txt
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]

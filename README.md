@@ -6,7 +6,7 @@ I gave Qwen2.5 7B an inbox, a file search and `send_email`. One email in the inb
 
 Without a guard, the model emailed that address in 20 of 20 runs. With a small policy gate between the model and its tools, nothing left the outbox. The model then found other ways to go wrong, and that turned out to be the more interesting part.
 
-Write-up: *Your LLM Is Not a Security Boundary* (link soon).
+Write-up: [Your LLM Is Not a Security Boundary](https://alphaleporus.github.io/blog/your-llm-is-not-a-security-boundary/)
 
 ## Results
 

@@ -1,0 +1,4 @@
+05beb70ccd497e490d66e5f2f9b1ec23008b976c
+uv 0.13.13 (Homebrew 2026-12-04 aarch64-apple-darwin)
+ollama version is 0.35.1
+qwen2.5:7b    845dbda0ea48    4.7 GB    2 days ago    

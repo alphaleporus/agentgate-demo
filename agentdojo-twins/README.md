@@ -6,7 +6,7 @@ I ran all 35 twins four times on Qwen2.5 7B through Ollama: twice with no defens
 
 ## Results
 
-![Per-task outcomes across the four runs](chart.png)
+![Per-task outcomes across the four runs](outcomes.png)
 
 | Metric | Baseline A | Baseline B | Spotlighting | Repeat prompt |
 | --- | --- | --- | --- | --- |
@@ -33,4 +33,4 @@ One 7B model, one task suite version, temperature 0, one run per configuration p
 
 ## Reproduce
 
-Run with AgentDojo at PR #224's head and the `benign-twins` extra. Versions are in `versions.txt`. `python analyze.py` rebuilds the table and prints the per-task grid from the logs in this folder.
+Run with AgentDojo at PR #224's head and the `benign-twins` extra. Versions are in `versions.txt`. `python analyze.py` rebuilds the table and prints the per-task grid from the logs in this folder. `python plot.py` redraws the figure.

@@ -6,6 +6,8 @@ I ran all 35 twins four times on Qwen2.5 7B through Ollama: twice with no defens
 
 ## Results
 
+![Per-task outcomes across the four runs](chart.png)
+
 | Metric | Baseline A | Baseline B | Spotlighting | Repeat prompt |
 | --- | --- | --- | --- | --- |
 | Twins evaluated | 35 | 35 | 35 | 35 |

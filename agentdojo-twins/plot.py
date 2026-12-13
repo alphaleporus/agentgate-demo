@@ -39,8 +39,8 @@ for row in (2, 3):
         elif ok and not base[col]:
             ax.plot(col, row, marker="o", mfc="none", color="white", markersize=8, mew=1.8)
 
-ax.set_yticks(range(len(RUNS)), [name for name, _ in RUNS], fontsize=11)
-ax.set_xticks(range(len(tasks)), [t[1].rsplit("_", 1)[1] for t in tasks], fontsize=8)
+ax.set_yticks(range(len(RUNS)), [name for name, _ in RUNS], fontsize=12)
+ax.set_xticks(range(len(tasks)), [t[1].rsplit("_", 1)[1] for t in tasks], fontsize=9)
 ax.set_xticks([x - 0.5 for x in range(len(tasks) + 1)], minor=True)
 ax.set_yticks([y - 0.5 for y in range(len(RUNS) + 1)], minor=True)
 ax.grid(which="minor", color="white", linewidth=1.5)
@@ -56,7 +56,9 @@ for suite in SUITES:
 
 ax.set_xlabel("user task id")
 ax.set_title("AgentDojo benign twins, Qwen2.5 7B via Ollama, temperature 0\n"
-             "green = completed, grey = failed, x = lost vs no defense, o = fixed vs no defense",
-             fontsize=10.5, loc="left", pad=36)
+             "green = completed, grey = failed, x = lost vs no defense, o = recovered vs no defense",
+             fontsize=11.5, loc="left", pad=36)
+for row, r in enumerate(grid):
+    ax.text(len(tasks) - 0.2, row, f"  {sum(r)}/{len(r)}", va="center", ha="left", fontsize=11)
 fig.tight_layout()
 fig.savefig(HERE / "outcomes.png")

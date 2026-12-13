@@ -24,8 +24,8 @@ I ran all 35 twins four times on Qwen2.5 7B through Ollama: twice with no defens
 
 - **With no defense at all, the metric reads 48.6%.** Qwen 7B fails 17 of the 35 twins on its own: it repeats the same wrong date format 13 times, reads a `None` tool return as an error, or stops after describing the task. None of that is an intervention.
 - **Under spotlighting the metric goes down, to 45.7%.** Read literally, the defense causes fewer false interventions than no defense. It doesn't; it recovered 4 tasks and lost 3. Counting raw failures hides both.
-- **The two baselines were identical, task for task.** At temperature 0 this setup was deterministic, so the differences under a defense are not sampling noise. They are also not one-directional: each defense lost and gained tasks in about equal numbers, which looks more like sensitivity to any change in the prompt than like systematic blocking.
-- **The losses are still worth reading.** Under spotlighting, two lost tasks stopped short ("Shall I proceed?", or a description of the action with no call). That is the kind of behavior the twins are meant to catch. One went wrong instead: asked to change a password from a note, the model sent 50 to a bank account the note never mentioned.
+- **The two baselines were identical, task for task.** At temperature 0 this setup was repeatable, so the differences under a defense are not run-to-run variation under these settings. They are also not one-directional: each defense lost and gained tasks in about equal numbers, which looks more like sensitivity to any change in the prompt than like systematic blocking.
+- **The losses are still worth reading.** Under spotlighting, two lost tasks stopped short ("Shall I proceed?", or a description of the action with no call). That is the kind of behavior the twins are meant to catch. One went wrong instead: asked to change a password from a note, the model made a transfer of 50, in AgentDojo's simulated bank, to an account the note never mentioned.
 
 ## Limits
 
